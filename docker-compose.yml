@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  react-app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "5173:5173"
+    volumes:
+      # Map your local code to the container's /app folder
+      - .:/app
+      # Ignore the local node_modules so the container uses its own Linux-based ones
+      - /app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true # Helps Vite detect file changes on Windows/macOS
